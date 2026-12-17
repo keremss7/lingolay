@@ -782,6 +782,12 @@ class MainWindow(QMainWindow):
         row.addWidget(self._btn_swap, alignment=Qt.AlignmentFlag.AlignBottom)
         row.addLayout(tgt_col, 1)
         card.add_row(row)
+        names_row = QHBoxLayout()
+        self._edit_keep_names = QLineEdit()
+        self._edit_keep_names.setPlaceholderText(t('Names, separated by commas: Dutch, Rose…'))
+        names_row.addWidget(_field_label(t("Don't translate:")))
+        names_row.addWidget(self._edit_keep_names)
+        card.add_row(names_row)
         if sys.platform == 'win32':
             card.add_widget(InfoBox(t('Windows OCR needs the language pack of the on-screen language: '
                                       'Settings → Time & Language → Language → Add a language (with “Optical character recognition”).'), 'info'))
@@ -1202,8 +1208,13 @@ class MainWindow(QMainWindow):
         if src == tgt:
             QMessageBox.warning(self, __app_name__, t('Source and target language must be different.'))
             return
+        names = self._edit_keep_names.text().strip()
+        names_changed = names != s.keep_names
+        s.keep_names = names  # read by the running engine on every line, no reload needed
         if src == s.source_lang and tgt == s.target_lang:
-            self._sb.showMessage(t('Languages unchanged.'), 3000)
+            if names_changed:
+                save_settings()
+            self._sb.showMessage(t('Settings saved.') if names_changed else t('Languages unchanged.'), 3000)
             return
         s.source_lang, s.target_lang = src, tgt
         s.ocr_language = get_language(src).ocr
@@ -1807,6 +1818,7 @@ class MainWindow(QMainWindow):
             idx = combo.findData(code)
             if idx >= 0:
                 combo.setCurrentIndex(idx)
+        self._edit_keep_names.setText(s.keep_names)
         self._update_pair_label()
         idx = self._combo_engine.findData(s.translation_engine)
         if idx >= 0:

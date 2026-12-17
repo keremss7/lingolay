@@ -67,6 +67,7 @@ class Settings:
     ocr_language: str = 'en-US'
     source_lang: str = 'en'
     target_lang: str = 'tr'
+    keep_names: str = ''             # comma-separated names that are never translated
     translation_engine: str = 'nllb_fast'
     nllb_model_dir: str = str(_DEFAULT_MODEL_DIR)
     use_gpu: bool = True
