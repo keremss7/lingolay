@@ -2,10 +2,10 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.6.0] — 2026-12-17
 
 ### Added
-- **Brazilian Portuguese (Português do Brasil) interface**, contributed by [@juanterenciani](https://github.com/juanterenciani) ([#1](https://github.com/keremss7/lingolay/issues/1)).
+- **Brazilian Portuguese (Português do Brasil) interface**, contributed by [@juanterenciani](https://github.com/juanterenciani) ([#1](https://github.com/keremss7/lingolay/issues/1), [#39](https://github.com/keremss7/lingolay/pull/39)).
 - **Keep names untranslated:** list character names under *Translation → Languages → Don't translate*, so that "Dutch" no longer becomes "Holandês". Empty by default.
 
 ## [2.5.6] — 2026-11-27
