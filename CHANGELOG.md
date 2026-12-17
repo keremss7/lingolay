@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.6.1] — 2026-12-17
+
+### Fixed
+- **Dubbing works in the Windows package again.** The 2.6.0 package was built with a new piper-tts version and lacked the speech data; it was withdrawn before anyone downloaded it. The release build now uses fixed library versions, and its self-test checks the speech data.
+
 ## [2.6.0] — 2026-12-17
 
 ### Added
