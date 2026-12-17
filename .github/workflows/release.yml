@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install --upgrade pip
-      - run: pip install ".[all]" pyinstaller
+      - run: pip install ".[all]" pyinstaller -c packaging/constraints.txt
       - name: Build
         run: pyinstaller packaging/lingolay.spec --noconfirm --clean
       - name: Smoke test
