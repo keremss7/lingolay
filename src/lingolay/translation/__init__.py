@@ -1,9 +1,15 @@
 from lingolay.translation.base import TranslationResult
+from lingolay.translation.names import KeepNamesTranslator
 
 __all__ = ['TranslationResult', 'create_translator']
 
 
 def create_translator(settings):
+    """The configured translation engine; names listed in settings.keep_names stay untranslated."""
+    return KeepNamesTranslator(_create_engine(settings), lambda: settings.keep_names)
+
+
+def _create_engine(settings):
     """
     Create and return the configured translation engine.
     Both engines implement the same interface:

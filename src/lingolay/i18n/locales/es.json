@@ -269,5 +269,7 @@
   "No text to translate was found on the screen.": "No se encontró texto para traducir en la pantalla.",
   "Translating…": "Traduciendo…",
   "The game screen looks black. Switch the game to Borderless or Windowed mode.": "La pantalla del juego aparece en negro. Cambia al modo sin bordes o al modo ventana.",
-  "Loading the translation model… the screen is translated as soon as it is ready": "Cargando el modelo de traducción… La pantalla se traducirá en cuanto esté listo."
+  "Loading the translation model… the screen is translated as soon as it is ready": "Cargando el modelo de traducción… La pantalla se traducirá en cuanto esté listo.",
+  "Don't translate:": "No traducir:",
+  "Names, separated by commas: Dutch, Rose…": "Nombres separados por comas: Dutch, Rose…"
 }

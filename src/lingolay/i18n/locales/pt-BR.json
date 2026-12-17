@@ -1,4 +1,3 @@
-
 {
   "_meta.name": "Português (Brasil)",
   "'{key}' could not be mapped, try another key.": "Não foi possível atribuir a tecla «{key}». Tente outra.",
@@ -270,5 +269,7 @@
   "No text to translate was found on the screen.": "Nenhum texto para traduzir foi encontrado na tela.",
   "Translating…": "Traduzindo…",
   "The game screen looks black. Switch the game to Borderless or Windowed mode.": "A tela do jogo parece estar preta. Altere o jogo para o modo Sem bordas ou Janela.",
-  "Loading the translation model… the screen is translated as soon as it is ready": "Carregando o modelo de tradução… a tela será traduzida assim que ele estiver pronto."
+  "Loading the translation model… the screen is translated as soon as it is ready": "Carregando o modelo de tradução… a tela será traduzida assim que ele estiver pronto.",
+  "Don't translate:": "Não traduzir:",
+  "Names, separated by commas: Dutch, Rose…": "Nomes separados por vírgulas: Dutch, Rose…"
 }
