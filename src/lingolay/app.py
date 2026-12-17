@@ -222,6 +222,13 @@ def _selftest():
         from lingolay.tts import fast_dubbing, piper_engine
         return piper_engine.PIPER_AVAILABLE and fast_dubbing.PYGAME_AVAILABLE, piper_engine.PIPER_IMPORT_ERROR or 'ok'
 
+    def speech_data():
+        # Really phonemize: importing piper succeeds even when its espeak-ng data was not bundled
+        from piper.phonemize_espeak import EspeakPhonemizer
+        phonemizer = EspeakPhonemizer()
+        empty = [v for v in ('en-us', 'tr', 'ru') if not any(phonemizer.phonemize(v, '1'))]
+        return not empty, f'no phonemes for {empty}' if empty else 'ok'
+
     def japanese_voice():
         # Piper's Japanese voice needs pyopenjtalk and its bundled dictionary
         from piper.phonemize_japanese import JapanesePhonemizer
@@ -262,6 +269,7 @@ def _selftest():
     check('Windows OCR', win_ocr, required=sys.platform == 'win32')
     check('Audio ducking (pycaw)', ducking, required=False)
     check('Dubbing (piper + pygame)', tts, required=False)
+    check('Speech data (espeak-ng)', speech_data, required=sys.platform == 'win32')
     check('Japanese voice (pyopenjtalk)', japanese_voice, required=sys.platform == 'win32')
     check('Voice transform (parselmouth)', voice_transform, required=False)
     check('System audio capture', system_audio, required=False)
