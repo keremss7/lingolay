@@ -16,7 +16,7 @@ h11==0.16.0
 hf-xet==1.8.0
 httpcore2==2.16.2
 httpx2==2.16.2
-huggingface-hub==2.5.0
+huggingface-hub==2.8.0
 idna==3.20
 mss==10.2.0
 numpy==2.5.5
